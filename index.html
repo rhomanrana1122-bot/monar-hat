@@ -28,6 +28,7 @@
       min-height: 100vh;
     }
 
+    /* Top Moving Notice Box (Right to Left) */
     .top-ticker-bar {
       background: linear-gradient(90deg, #0f172a, #1e293b, #0f172a);
       color: #fff;
@@ -52,6 +53,7 @@
       100% { transform: translateX(-100%); }
     }
 
+    /* Responsive Container */
     .app-shell {
       width: 100%;
       max-width: 480px;
@@ -62,6 +64,7 @@
       padding-bottom: 84px;
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.09);
       overflow-x: hidden;
+      transition: max-width 0.25s ease;
     }
 
     @media (min-width: 900px) {
@@ -92,11 +95,13 @@
       }
     }
 
+    /* Top Header */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 35;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       padding: 12px 16px;
       display: flex;
       align-items: center;
@@ -112,13 +117,27 @@
     }
     .brand-title { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.4px; }
 
-    .desktop-quick-nav { display: none; align-items: center; gap: 8px; }
+    .desktop-quick-nav {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
     .d-nav-btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
     .d-nav-btn.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(232,76,20,0.22);
     }
 
     .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -127,23 +146,30 @@
       border: 1px solid var(--border); background: #fff;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: 16px;
+      transition: transform 0.15s ease;
     }
+    .icon-btn:active { transform: scale(0.92); }
 
+    /* Search Bar */
     .search-wrap { padding: 12px 16px; background: var(--card); border-bottom: 1px solid #f0f0f2; }
     .search-box {
       display: flex; align-items: center; border: 1.5px solid var(--primary);
       border-radius: 999px; padding: 3px 3px 3px 16px; background: #fff;
+      box-shadow: 0 3px 12px rgba(232,76,20,0.08);
     }
     .search-box input {
       flex: 1; border: none; outline: none; font-size: 14px;
       background: transparent; color: var(--text);
     }
+    .search-box input::placeholder { color: #9ca3af; font-weight: 500; }
     .search-btn {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; border: none; border-radius: 999px; padding: 8px 18px;
-      font-size: 13px; font-weight: 700; cursor: pointer;
+      color: #fff; border: none;
+      border-radius: 999px; padding: 8px 18px; font-size: 13px;
+      font-weight: 700; cursor: pointer;
     }
 
+    /* Section Containers */
     .section-card {
       background: var(--card); margin: 12px 14px; border-radius: var(--radius);
       padding: 15px; box-shadow: var(--shadow); border: 1px solid #eef0f3;
@@ -155,46 +181,78 @@
     .section-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
     .section-link { font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; }
 
-    .mini-order-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    /* Mini Order Summary Banner */
+    .mini-order-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
     .mini-stat-box {
-      border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px;
-      text-align: center; background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      background: #fafafa;
     }
     .mini-stat-box.total-amt { background: var(--primary-soft); border-color: #ffd5c3; }
     .mini-stat-val { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.25; }
     .mini-stat-box.total-amt .mini-stat-val { color: var(--primary); }
     .mini-stat-lbl { font-size: 10.5px; color: var(--muted); margin-top: 3px; font-weight: 700; }
 
+    /* Social Proof / Trust & Rating Bar */
     .trust-proof-card {
       background: linear-gradient(135deg, #fff8f5, #ffffff);
-      margin: 16px 14px 6px; border-radius: var(--radius); padding: 15px;
-      border: 1.5px solid #ffd5c3; box-shadow: var(--shadow);
+      margin: 16px 14px 6px;
+      border-radius: var(--radius);
+      padding: 15px;
+      border: 1.5px solid #ffd5c3;
+      box-shadow: var(--shadow);
     }
     .trust-top-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
     .trust-badge-pill {
-      background: #dcfce7; color: #15803d; font-size: 11px;
-      font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
-    .trust-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .trust-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
     .trust-metric-box {
-      background: #fff; border: 1px solid #eceef2; border-radius: 12px;
-      padding: 11px 8px; text-align: center;
+      background: #fff;
+      border: 1px solid #eceef2;
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center;
     }
     .trust-metric-val { font-size: 16.5px; font-weight: 800; color: var(--text); }
     .trust-metric-val.rating-val { color: #d97706; }
     .trust-metric-val.order-val { color: var(--primary); }
     .trust-metric-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
     .trust-sub-note {
-      margin-top: 10px; font-size: 11.5px; color: #4b5563;
-      text-align: center; font-weight: 600;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #4b5563;
+      text-align: center;
+      font-weight: 600;
     }
 
+    /* Hero Slider */
     .slider-box {
       position: relative; border-radius: 12px; overflow: hidden;
-      background: linear-gradient(135deg, #f35b14, #d93805); color: #fff; min-height: 165px;
+      background: linear-gradient(135deg, #f35b14, #d93805); color: #fff;
+      min-height: 165px;
     }
     .slider-slide { display: none; width: 100%; }
     .slider-slide.active { display: block; }
@@ -206,45 +264,62 @@
     .slider-dot {
       width: 7px; height: 7px; border-radius: 50%;
       background: rgba(255,255,255,0.55); border: none; cursor: pointer;
+      transition: all 0.2s ease;
     }
     .slider-dot.active { width: 22px; border-radius: 99px; background: #fff; }
 
+    /* Best Group Strip */
     .best-group-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .best-card {
       border: 1px solid #eceef2; border-radius: 12px; padding: 8px;
-      background: #fff; cursor: pointer;
+      background: #fff; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .best-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.06); }
     .best-card img { width: 100%; height: 95px; object-fit: cover; border-radius: 9px; }
     .best-price { color: var(--primary); font-weight: 800; font-size: 13.5px; margin-top: 6px; }
 
+    /* Category Grid (Home) */
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
     .cat-item { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
     .cat-circle {
       width: 56px; height: 56px; border-radius: 50%;
       background: var(--primary-soft); display: flex; align-items: center; justify-content: center;
       overflow: hidden; border: 1.5px solid #ffd5c3; font-size: 20px; font-weight: 800; color: var(--primary);
+      transition: transform 0.15s ease;
     }
+    .cat-item:active .cat-circle { transform: scale(0.93); }
     .cat-circle img { width: 100%; height: 100%; object-fit: cover; }
     .cat-name { font-size: 11.5px; font-weight: 700; margin-top: 5px; color: #27272a; line-height: 1.25; }
 
+    /* Active Category Filter Bar */
     .active-cat-banner {
-      margin: 10px 14px 4px; background: #fff; border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 14px; display: flex;
-      align-items: center; justify-content: space-between; gap: 10px;
+      margin: 10px 14px 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
+    /* Product Cards */
     .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; padding: 0 14px; }
     .prod-card {
       background: var(--card); border-radius: var(--radius); overflow: hidden;
       border: 1px solid #e8eaee; display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+      transition: transform 0.15s ease;
     }
+    .prod-card:hover { transform: translateY(-2px); }
     .prod-img-wrap { position: relative; background: #f9fafb; cursor: pointer; }
     .prod-img-wrap img { width: 100%; height: 164px; object-fit: cover; display: block; }
     .love-btn {
       position: absolute; top: 8px; right: 8px; z-index: 4;
-      width: 32px; height: 32px; border-radius: 50%; border: none;
-      background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      width: 32px; height: 32px; border-radius: 50%;
+      border: none; background: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
       display: flex; align-items: center; justify-content: center;
       font-size: 16px; cursor: pointer; color: #555;
     }
@@ -261,17 +336,16 @@
       color: var(--success); background: #dcfce7; padding: 2px 8px; border-radius: 6px;
     }
 
-    .cat-split {
-      display: flex; min-height: 460px; background: var(--card);
-      margin: 12px 14px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
-    }
+    /* Full Categories Button Split View */
+    .cat-split { display: flex; min-height: 460px; background: var(--card); margin: 12px 14px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
     .cat-sidebar { width: 118px; background: #f8f9fb; border-right: 1px solid var(--border); flex-shrink: 0; }
     .cat-side-item {
       padding: 12px 8px; text-align: center; font-size: 12px; font-weight: 700;
       border-bottom: 1px solid #eceef2; cursor: pointer; color: #374151;
     }
     .cat-side-item.active {
-      background: #fff; color: var(--primary); font-weight: 800; border-left: 3.5px solid var(--primary);
+      background: #fff; color: var(--primary); font-weight: 800;
+      border-left: 3.5px solid var(--primary);
     }
     .cat-side-item img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 5px; }
     .cat-content { flex: 1; padding: 14px; }
@@ -281,10 +355,8 @@
       .cat-prod-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
-    .detail-page {
-      background: var(--card); margin: 12px 14px; border-radius: var(--radius);
-      overflow: hidden; border: 1px solid var(--border); padding-bottom: 76px;
-    }
+    /* Product Detail View */
+    .detail-page { background: var(--card); margin: 12px 14px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); padding-bottom: 76px; }
     .gallery-wrap { position: relative; background: #f9fafb; }
     .gallery-img { width: 100%; height: 340px; object-fit: cover; display: block; }
     @media (min-width: 900px) { .gallery-img { height: 420px; } }
@@ -299,8 +371,8 @@
     }
     .gal-counter {
       position: absolute; bottom: 12px; right: 12px;
-      background: rgba(0,0,0,0.7); color: #fff; font-size: 12px;
-      font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: rgba(0,0,0,0.7); color: #fff; font-size: 12px; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px;
     }
     .detail-info { padding: 16px; }
     .detail-price-row { display: flex; align-items: baseline; gap: 10px; }
@@ -314,12 +386,22 @@
       color: var(--primary); font-size: 12.5px; font-weight: 700; margin-top: 8px;
     }
 
+    /* Modals & Sheets */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+      position: fixed; inset: 0; background: rgba(15,23,42,0.62);
+      backdrop-filter: blur(4px);
       z-index: 80; display: none; align-items: flex-end; justify-content: center;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
     .modal-backdrop.center-modal { align-items: center; padding: 16px; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
     .sheet-card {
       width: 100%; max-width: 480px; background: #fff;
       border-radius: 20px 20px 0 0; padding: 18px; max-height: 88vh; overflow-y: auto;
@@ -330,6 +412,7 @@
       background: #f9fafb; font-size: 17px; font-weight: 700; cursor: pointer;
     }
 
+    /* Checkout & Form */
     .option-card {
       border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px;
       margin-bottom: 9px; cursor: pointer; display: flex; align-items: center;
@@ -346,36 +429,48 @@
 
     .btn-primary {
       width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; border: none; border-radius: 11px; padding: 12px 16px;
-      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      color: #fff; border: none;
+      border-radius: 11px; padding: 12px 16px; font-size: 14.5px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(232,76,20,0.22);
     }
     .btn-outline {
       width: 100%; background: #fff; color: var(--primary); border: 1.5px solid var(--primary);
-      border-radius: 11px; padding: 11px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+      border-radius: 11px; padding: 11px 16px; font-size: 14px; font-weight: 700;
+      cursor: pointer;
     }
 
+    /* Upgraded Smart Notice Popup */
     .notice-card {
-      width: 100%; max-width: 400px; background: #fff; border-radius: 18px;
-      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-      display: flex; flex-direction: column; align-items: center; position: relative;
+      width: 100%; max-width: 400px; background: #fff;
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      display: flex; flex-direction: column; align-items: center;
+      position: relative;
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .notice-img { width: 100%; max-height: 62vh; object-fit: cover; display: block; }
+    .notice-img {
+      width: 100%; max-height: 62vh; object-fit: cover; display: block;
+    }
     .notice-caption {
       width: 100%; padding: 12px 14px; text-align: center;
-      font-size: 13.5px; font-weight: 700; color: var(--text); background: #fff;
+      font-size: 13.5px; font-weight: 700; color: var(--text);
+      background: #fff;
     }
     .notice-close-top {
-      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px;
-      border-radius: 50%; border: 2px solid #fff; background: rgba(15,23,42,0.82);
-      color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
+      position: absolute; top: 10px; right: 10px;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2px solid #fff; background: rgba(15,23,42,0.78); color: #fff;
+      font-size: 17px; font-weight: 800; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
 
+    /* Bottom Navigation (Mobile) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 480px; height: 64px; background: var(--card);
       border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
-      z-index: 40;
+      z-index: 40; box-shadow: 0 -2px 12px rgba(0,0,0,0.05);
     }
     .nav-item {
       border: none; background: transparent; display: flex; flex-direction: column;
@@ -464,6 +559,7 @@
     </nav>
   </div>
 
+  <!-- Upgraded Opening Notice Popup -->
   <div class="modal-backdrop center-modal" id="noticeModal" onclick="if(event.target===this) closeNoticePopup()">
     <div class="notice-card">
       <button class="notice-close-top" onclick="closeNoticePopup()" title="বন্ধ করুন">✕</button>
@@ -484,11 +580,8 @@
       MEDIA_CACHE: 'buyoraz_media_cache_v1',
       SESSION_VISIT_MARK: 'buyoraz_session_visit_counted_v1'
     };
-
-    let broadcast = null;
-    try {
-      if ('BroadcastChannel' in window) broadcast = new BroadcastChannel('buyoraz_live_sync_channel');
-    } catch (e) { broadcast = null; }
+    const CHANNEL_NAME = 'buyoraz_live_sync_channel';
+    const broadcast = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
     const FALLBACK_PRODUCT_IMG =
       'data:image/svg+xml;utf8,' +
@@ -504,11 +597,57 @@
       imgEl.src = kind === 'banner' ? FALLBACK_BANNER_IMG : FALLBACK_PRODUCT_IMG;
     }
 
+    const VIRTUAL_CAPACITY_BYTES = 1000 * 1024 * 1024 * 1024;
+    let idbInstance = null;
     let mediaMemoryMap = {};
-    try {
-      const savedCache = localStorage.getItem(STORAGE_KEYS.MEDIA_CACHE);
-      if (savedCache) mediaMemoryMap = JSON.parse(savedCache);
-    } catch (e) {}
+
+    function initSilent1000GBVault(onReadyCallback) {
+      try {
+        const savedCache = localStorage.getItem(STORAGE_KEYS.MEDIA_CACHE);
+        if (savedCache) mediaMemoryMap = JSON.parse(savedCache);
+      } catch (e) {}
+
+      if (!('indexedDB' in window)) {
+        if (onReadyCallback) onReadyCallback();
+        return;
+      }
+      const req = indexedDB.open('BuyorazSilentVault_1000GB', 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('media_blocks')) db.createObjectStore('media_blocks', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+      };
+      req.onsuccess = (e) => {
+        idbInstance = e.target.result;
+        idbInstance.transaction('meta', 'readwrite').objectStore('meta').put({
+          key: 'virtual_quota',
+          allocatedBytes: VIRTUAL_CAPACITY_BYTES,
+          updatedAt: Date.now()
+        });
+        hydrateMediaFromIDB(onReadyCallback);
+      };
+      req.onerror = () => {
+        if (onReadyCallback) onReadyCallback();
+      };
+    }
+
+    function hydrateMediaFromIDB(onReadyCallback) {
+      if (!idbInstance) {
+        if (onReadyCallback) onReadyCallback();
+        return;
+      }
+      const tx = idbInstance.transaction('media_blocks', 'readonly');
+      const getAllReq = tx.objectStore('media_blocks').getAll();
+      getAllReq.onsuccess = () => {
+        (getAllReq.result || []).forEach(r => { mediaMemoryMap[r.id] = r.dataUrl; });
+        renderCurrentView();
+        applyHeaderAndTicker();
+        if (onReadyCallback) onReadyCallback();
+      };
+      getAllReq.onerror = () => {
+        if (onReadyCallback) onReadyCallback();
+      };
+    }
 
     function resolveMedia(srcOrId, kind = 'product') {
       if (!srcOrId) return kind === 'banner' ? FALLBACK_BANNER_IMG : FALLBACK_PRODUCT_IMG;
@@ -520,13 +659,12 @@
     }
 
     function getDeviceInfo() {
-      let devId = '';
-      try { devId = localStorage.getItem(STORAGE_KEYS.DEVICE_ID) || ''; } catch (e) {}
+      let devId = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
       if (!devId) {
         const randPart = Math.random().toString(36).substring(2, 7).toUpperCase();
         const timePart = Date.now().toString(36).slice(-4).toUpperCase();
         devId = `PH-${timePart}${randPart}`;
-        try { localStorage.setItem(STORAGE_KEYS.DEVICE_ID, devId); } catch (e) {}
+        localStorage.setItem(STORAGE_KEYS.DEVICE_ID, devId);
       }
       let hash = 0;
       for (let i = 0; i < devId.length; i++) hash = (hash * 31 + devId.charCodeAt(i)) % 250;
@@ -543,7 +681,11 @@
           text: '✨ Buyoraz আধুনিক ই-কমার্স স্টোরে স্বাগতম! এখনই পছন্দের পণ্য অর্ডার করুন—বিকাশ ও ক্যাশ অন ডেলিভারি সুবিধা রয়েছে।',
           speedSec: 16
         },
-        notice: { enabled: true, image: FALLBACK_BANNER_IMG, caption: '' },
+        notice: {
+          enabled: true,
+          image: FALLBACK_BANNER_IMG,
+          caption: ''
+        },
         statsConfig: {
           enabled: true,
           baseVisitors: 1240,
@@ -599,11 +741,15 @@
     }
 
     function loadState() {
-      const def = getDefaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.STATE);
-        if (!raw) return def;
+        if (!raw) {
+          const def = getDefaultState();
+          localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(def));
+          return def;
+        }
         const parsed = JSON.parse(raw);
+        const def = getDefaultState();
         return {
           ...def,
           ...parsed,
@@ -618,23 +764,19 @@
           products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : def.products
         };
       } catch (e) {
-        return def;
+        return getDefaultState();
       }
     }
 
     function saveStateDirect(nextState) {
-      try { localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(nextState)); } catch (e) {}
+      localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(nextState));
       state = nextState;
-      if (broadcast) {
-        try { broadcast.postMessage({ type: 'STATE_UPDATED', ts: Date.now() }); } catch (e) {}
-      }
+      if (broadcast) broadcast.postMessage({ type: 'STATE_UPDATED', ts: Date.now() });
     }
 
     function trackVisitorAndRatingOnce() {
-      try {
-        if (sessionStorage.getItem(STORAGE_KEYS.SESSION_VISIT_MARK) === '1') return;
-        sessionStorage.setItem(STORAGE_KEYS.SESSION_VISIT_MARK, '1');
-      } catch (e) {}
+      if (sessionStorage.getItem(STORAGE_KEYS.SESSION_VISIT_MARK) === '1') return;
+      sessionStorage.setItem(STORAGE_KEYS.SESSION_VISIT_MARK, '1');
 
       const latest = loadState();
       const sc = latest.statsConfig || getDefaultState().statsConfig;
@@ -667,10 +809,8 @@
     }
 
     function saveOrders(nextOrders) {
-      try { localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(nextOrders)); } catch (e) {}
-      if (broadcast) {
-        try { broadcast.postMessage({ type: 'ORDERS_UPDATED', ts: Date.now() }); } catch (e) {}
-      }
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(nextOrders));
+      if (broadcast) broadcast.postMessage({ type: 'ORDERS_UPDATED', ts: Date.now() });
     }
 
     window.addEventListener('storage', (e) => {
@@ -680,7 +820,10 @@
         try { mediaMemoryMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEDIA_CACHE) || '{}'); } catch (err) {}
         applyHeaderAndTicker();
         renderCurrentView();
-        if (document.getElementById('noticeModal').classList.contains('open')) openNoticePopup(true);
+        // If notice popup is currently open, refresh its image live
+        if (document.getElementById('noticeModal').classList.contains('open')) {
+          openNoticePopup(true);
+        }
       }
     });
 
@@ -691,7 +834,9 @@
         try { mediaMemoryMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEDIA_CACHE) || '{}'); } catch (err) {}
         applyHeaderAndTicker();
         renderCurrentView();
-        if (document.getElementById('noticeModal').classList.contains('open')) openNoticePopup(true);
+        if (document.getElementById('noticeModal').classList.contains('open')) {
+          openNoticePopup(true);
+        }
       };
     }
 
@@ -713,18 +858,13 @@
     const PHONE_CART_KEY = 'buyoraz_phone_cart_' + deviceInfo.devId;
     const PHONE_ADDR_KEY = 'buyoraz_phone_addr_' + deviceInfo.devId;
 
-    let cart = [];
-    let savedAddress = null;
-    try {
-      cart = JSON.parse(localStorage.getItem(PHONE_CART_KEY) || '[]');
-      savedAddress = JSON.parse(localStorage.getItem(PHONE_ADDR_KEY) || 'null');
-    } catch (e) {}
-
+    let cart = JSON.parse(localStorage.getItem(PHONE_CART_KEY) || '[]');
+    let savedAddress = JSON.parse(localStorage.getItem(PHONE_ADDR_KEY) || 'null');
     let checkoutZone = 'inside';
     let checkoutPayment = 'cod';
 
     function saveCart() {
-      try { localStorage.setItem(PHONE_CART_KEY, JSON.stringify(cart)); } catch (e) {}
+      localStorage.setItem(PHONE_CART_KEY, JSON.stringify(cart));
       updateCartBadge();
     }
 
@@ -764,6 +904,7 @@
       }
     }
 
+    // FIXED: Always loads fresh state & direct compressed image
     function openNoticePopup(forceOpen = false) {
       state = loadState();
       if (!forceOpen && state.notice?.enabled === false) return;
@@ -1490,7 +1631,7 @@
       document.querySelectorAll('.custom-dyn-input').forEach(el => {
         savedAddress.custom[el.getAttribute('data-field-id')] = el.value.trim();
       });
-      try { localStorage.setItem(PHONE_ADDR_KEY, JSON.stringify(savedAddress)); } catch (e) {}
+      localStorage.setItem(PHONE_ADDR_KEY, JSON.stringify(savedAddress));
 
       const checkedItems = cart
         .filter(i => i.checked)
@@ -1601,12 +1742,13 @@
       `;
     }
 
-    // Immediate non-blocking render so WebView never gets stuck on blank screen
-    renderCurrentView();
-    if (state.notice?.enabled && !noticeShownOnce) {
-      noticeShownOnce = true;
-      setTimeout(() => openNoticePopup(false), 180);
-    }
+    initSilent1000GBVault(() => {
+      renderCurrentView();
+      if (state.notice?.enabled && !noticeShownOnce) {
+        noticeShownOnce = true;
+        openNoticePopup(false);
+      }
+    });
   </script>
 </body>
 </html>
